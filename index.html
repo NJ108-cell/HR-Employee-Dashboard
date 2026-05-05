@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Intelligence Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar Nav -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">HRI<em>Q</em></span>
+      </div>
+      <ul class="nav-links">
+        <li class="nav-item active" data-module="command"><span class="nav-icon">◈</span><span>Command</span></li>
+        <li class="nav-item" data-module="attrition"><span class="nav-icon">◉</span><span>Attrition</span></li>
+        <li class="nav-item" data-module="skills"><span class="nav-icon">◐</span><span>Skills</span></li>
+        <li class="nav-item" data-module="absenteeism"><span class="nav-icon">◷</span><span>Absence</span></li>
+        <li class="nav-item" data-module="dei"><span class="nav-icon">◑</span><span>DEI</span></li>
+        <li class="nav-item" data-module="compensation"><span class="nav-icon">◎</span><span>Comp</span></li>
+        <li class="nav-item" data-module="sentiment"><span class="nav-icon">◍</span><span>Sentiment</span></li>
+        <li class="nav-item" data-module="simulator"><span class="nav-icon">◬</span><span>Simulator</span></li>
+        <li class="nav-item" data-module="turnover"><span class="nav-icon">◫</span><span>Cost</span></li>
+      </ul>
+      <div class="sidebar-user">
+        <div class="user-avatar">CH</div>
+        <div class="user-info"><span>C. Harper</span><small>CHRO</small></div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Global Header -->
+      <header class="global-header">
+        <div class="header-left">
+          <h1 class="page-title" id="pageTitle">Executive Command Center</h1>
+          <span class="page-sub" id="pageSub">Global Workforce · 15,000 Employees · Live</span>
+        </div>
+        <div class="header-right">
+          <div class="filter-chips">
+            <button class="chip active" data-filter="all">All Orgs</button>
+            <button class="chip" data-filter="eng">Engineering</button>
+            <button class="chip" data-filter="sales">Sales</button>
+            <button class="chip" data-filter="ops">Operations</button>
+          </div>
+          <div class="date-badge">Q2 · 2026</div>
+          <button class="export-btn" id="exportBtn">↗ Export</button>
+        </div>
+      </header>
+
+      <!-- Module Container -->
+      <div class="module-container" id="moduleContainer">
+
+        <!-- ===== COMMAND CENTER ===== -->
+        <section class="module active" id="module-command">
+          <div class="kpi-strip" id="kpiStrip"></div>
+          <div class="grid-2">
+            <div class="card card-tall">
+              <div class="card-header"><span class="card-label">Attrition Risk · 90-Day</span><span class="badge badge-red">LIVE</span></div>
+              <canvas id="attritionChart" height="200"></canvas>
+              <div class="risk-legend">
+                <span class="dot red"></span>High <span class="dot amber"></span>Medium <span class="dot green"></span>Low
+              </div>
+            </div>
+            <div class="card card-tall">
+              <div class="card-header"><span class="card-label">Headcount Trend · 12mo</span></div>
+              <canvas id="headcountChart" height="200"></canvas>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card alert-card red-alert">
+              <div class="alert-title">⚠ Engineering — High Risk</div>
+              <div class="alert-value">218 employees</div>
+              <div class="alert-sub">↑ 34% vs last quarter · Est. cost $4.2M</div>
+              <button class="drill-btn" data-goto="attrition">Investigate →</button>
+            </div>
+            <div class="card alert-card amber-alert">
+              <div class="alert-title">◐ DEI Gap · Senior Levels</div>
+              <div class="alert-value">Women: 19% @ L6+</div>
+              <div class="alert-sub">Target 35% · Gap: 16pp</div>
+              <button class="drill-btn" data-goto="dei">View →</button>
+            </div>
+            <div class="card alert-card green-alert">
+              <div class="alert-title">✦ Sentiment Rising · Sales</div>
+              <div class="alert-value">eNPS: +42</div>
+              <div class="alert-sub">↑ 11pts since Feb initiative</div>
+              <button class="drill-btn" data-goto="sentiment">Details →</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Department Risk Heatmap</span></div>
+              <div class="heatmap-grid" id="deptHeatmap"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Turnover Cost · Rolling 12mo</span></div>
+              <canvas id="costChart" height="180"></canvas>
+              <div class="cost-total">Total Exposure: <strong>$18.4M</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== ATTRITION INTELLIGENCE ===== -->
+        <section class="module" id="module-attrition">
+          <div class="module-hero">
+            <div class="hero-stat"><span class="hero-num" data-count="847">0</span><span class="hero-label">High-Risk Employees</span></div>
+            <div class="hero-stat"><span class="hero-num" data-count="2341">0</span><span class="hero-label">Medium Risk</span></div>
+            <div class="hero-stat red"><span class="hero-num" data-count="18">0</span><span class="hero-label">% 90-Day Pred. Rate</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Risk Distribution by Department</span></div>
+              <canvas id="riskDeptChart" height="220"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Top Risk Drivers · SHAP Explain</span></div>
+              <div class="shap-list" id="shapList"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-label">High-Risk Employee Roster</span><span class="badge badge-amber">Top 20</span></div>
+            <table class="data-table" id="riskTable">
+              <thead><tr><th>Employee</th><th>Dept</th><th>Tenure</th><th>Risk Score</th><th>Top Driver</th><th>Est. Cost</th><th>Action</th></tr></thead>
+              <tbody id="riskTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== SKILL GAP ===== -->
+        <section class="module" id="module-skills">
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Critical Skill Gaps</span></div>
+              <div class="skill-bars" id="skillBars"></div>
+            </div>
+            <div class="card card-span2">
+              <div class="card-header"><span class="card-label">Current vs Projected Demand · 2026–2028</span></div>
+              <canvas id="skillDemandChart" height="220"></canvas>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Reskilling Priority Matrix</span></div>
+              <div class="matrix-grid" id="reskillMatrix"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Internal Mobility Opportunities</span></div>
+              <div class="mobility-list" id="mobilityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== ABSENTEEISM ===== -->
+        <section class="module" id="module-absenteeism">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Absenteeism by Month · Seasonal</span></div>
+              <canvas id="absChart" height="200"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Team Clusters · Absence Rate</span></div>
+              <div class="cluster-grid" id="absCluster"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-label">Manager Comparison · Unplanned Absence</span></div>
+            <canvas id="managerAbsChart" height="180"></canvas>
+          </div>
+        </section>
+
+        <!-- ===== DEI ===== -->
+        <section class="module" id="module-dei">
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Gender Distribution · All Levels</span></div>
+              <canvas id="genderChart" height="180"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Leadership Pyramid</span></div>
+              <div class="pyramid" id="deiPyramid"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Pay Equity Index</span></div>
+              <canvas id="payEquityChart" height="180"></canvas>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Promotion Fairness by Group</span></div>
+              <canvas id="promoFairnessChart" height="180"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Retention by Demographic</span></div>
+              <canvas id="retentionDemoChart" height="180"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== COMPENSATION ===== -->
+        <section class="module" id="module-compensation">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Compa-Ratio Distribution</span></div>
+              <canvas id="comparatioChart" height="200"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Pay vs Benchmark · by Level</span></div>
+              <canvas id="benchmarkChart" height="200"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-label">Fairness Flags · Compensation Anomalies</span><span class="badge badge-red">12 Flags</span></div>
+            <div class="flags-list" id="compFlags"></div>
+          </div>
+        </section>
+
+        <!-- ===== SENTIMENT ===== -->
+        <section class="module" id="module-sentiment">
+          <div class="grid-3">
+            <div class="card text-center">
+              <div class="card-label">eNPS Score</div>
+              <div class="big-score teal" id="enpsScore">+38</div>
+              <div class="score-sub">↑ 9pts QoQ</div>
+            </div>
+            <div class="card text-center">
+              <div class="card-label">Happiness Index</div>
+              <div class="big-score amber" id="happinessScore">74</div>
+              <div class="score-sub">/ 100 · Global Avg</div>
+            </div>
+            <div class="card text-center">
+              <div class="card-label">NPS · HR Services</div>
+              <div class="big-score green" id="npsScore">+51</div>
+              <div class="score-sub">↑ Promoters: 63%</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Sentiment Trend · 12 Months</span></div>
+              <canvas id="sentimentChart" height="200"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Theme Clusters · Survey Topics</span></div>
+              <div class="theme-bubbles" id="themeBubbles"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== WHAT-IF SIMULATOR ===== -->
+        <section class="module" id="module-simulator">
+          <div class="simulator-layout">
+            <div class="sim-controls card">
+              <div class="card-header"><span class="card-label">Scenario Controls</span></div>
+              <div class="sim-group">
+                <label>Salary Increase (%)</label>
+                <input type="range" class="sim-slider" id="slSalary" min="0" max="20" value="5" />
+                <span class="sim-val" id="vSalary">5%</span>
+              </div>
+              <div class="sim-group">
+                <label>Training Investment ($K/emp)</label>
+                <input type="range" class="sim-slider" id="slTraining" min="0" max="10" value="2" />
+                <span class="sim-val" id="vTraining">$2K</span>
+              </div>
+              <div class="sim-group">
+                <label>Manager Quality Score</label>
+                <input type="range" class="sim-slider" id="slManager" min="1" max="10" value="6" />
+                <span class="sim-val" id="vManager">6/10</span>
+              </div>
+              <div class="sim-group">
+                <label>Remote Work (%)</label>
+                <input type="range" class="sim-slider" id="slRemote" min="0" max="100" value="40" />
+                <span class="sim-val" id="vRemote">40%</span>
+              </div>
+              <div class="sim-group">
+                <label>Promotion Pace (yrs to next level)</label>
+                <input type="range" class="sim-slider" id="slPromo" min="1" max="6" value="3" />
+                <span class="sim-val" id="vPromo">3 yrs</span>
+              </div>
+              <button class="run-sim-btn" id="runSim">Run Scenario</button>
+            </div>
+            <div class="sim-results">
+              <div class="grid-2">
+                <div class="card text-center">
+                  <div class="card-label">Projected Attrition</div>
+                  <div class="big-score" id="simAttrition">18.2%</div>
+                  <div class="score-sub" id="simAttritionDelta">Baseline</div>
+                </div>
+                <div class="card text-center">
+                  <div class="card-label">Cost Savings Opportunity</div>
+                  <div class="big-score green" id="simSavings">$0</div>
+                  <div class="score-sub">vs current trajectory</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header"><span class="card-label">Projected Headcount · 4-Year Simulation</span></div>
+                <canvas id="simForecastChart" height="220"></canvas>
+              </div>
+              <div class="card" id="simInsights">
+                <div class="card-header"><span class="card-label">Scenario Insights</span></div>
+                <div class="insights-list" id="insightsList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== TURNOVER COST ===== -->
+        <section class="module" id="module-turnover">
+          <div class="grid-3">
+            <div class="card text-center">
+              <div class="card-label">Annual Turnover Cost</div>
+              <div class="big-score red">$18.4M</div>
+            </div>
+            <div class="card text-center">
+              <div class="card-label">Cost per Regrettable Exit</div>
+              <div class="big-score amber">$87K</div>
+            </div>
+            <div class="card text-center">
+              <div class="card-label">Preventable Cost</div>
+              <div class="big-score green">$6.1M</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-label">Cost Waterfall by Category</span></div>
+              <canvas id="waterfallChart" height="220"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-label">Cost Assumptions (Editable)</span></div>
+              <div class="assumptions-form" id="assumptionsForm"></div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /module-container -->
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+  <div class="loading-overlay" id="loadingOverlay"><div class="loader"></div></div>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="analytics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
