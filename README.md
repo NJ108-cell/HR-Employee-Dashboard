@@ -4,7 +4,14 @@
 
 **Project dashboard:** [Repository](https://github.com/NJ108-cell/HR-Employee-Dashboard) · [Issues](https://github.com/NJ108-cell/HR-Employee-Dashboard/issues) · [Commits](https://github.com/NJ108-cell/HR-Employee-Dashboard/commits/main) · [Releases](https://github.com/NJ108-cell/HR-Employee-Dashboard/releases) · [Live dashboard](https://nj-ai-psi.vercel.app/)
 
-[Overview](#overview) · [Features](#features) · [Technology stack](#technology-stack) · [Getting started](#getting-started) · [Usage](#usage) · [Contributing](#contributing) · [Detailed documentation](#detailed-documentation)
+<table><tr><td><strong>PEOPLE OPERATIONS / DASHBOARD VIEW</strong><br>A clear workspace for reviewing employee information and turning routine tracking into actionable visibility.</td></tr><tr><td><code>PEOPLE</code> &nbsp; | &nbsp; <code>ACTIVITY</code> &nbsp; | &nbsp; <code>INSIGHTS</code></td></tr></table>
+
+<details><summary>Open the dashboard guide</summary>
+
+[Overview](#overview) · [Features](#features) · [Setup](#getting-started)
+
+</details>
+
 
 ## Overview
 
